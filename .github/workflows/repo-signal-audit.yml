@@ -1,0 +1,24 @@
+name: Repo signal audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository signal audit
+        run: python scripts/repo_signal_audit.py --repo . --min-score 70
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v

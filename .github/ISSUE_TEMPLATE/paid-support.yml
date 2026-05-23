@@ -1,0 +1,65 @@
+name: Paid support request
+description: Request scoped automation, repository audit, or mini-tool work.
+title: "[Paid support]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest. Do not include secrets, tokens, private keys, credentials, or `.env` values.
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service
+      description: Pick the closest starting point.
+      options:
+        - "$99 repository workflow audit"
+        - "$299 automation setup"
+        - "$999 mini-tool sprint"
+        - "Not sure yet"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What are you trying to automate or improve?
+      placeholder: "Example: I want CI to run tests, produce a release note, and open a follow-up issue when it fails."
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository or project link
+      description: Public link if available. For private repos, describe the stack without sharing secrets.
+      placeholder: "https://github.com/owner/repo"
+    validations:
+      required: false
+  - type: dropdown
+    id: timeline
+    attributes:
+      label: Timeline
+      options:
+        - "This week"
+        - "1-2 weeks"
+        - "This month"
+        - "Flexible"
+    validations:
+      required: true
+  - type: dropdown
+    id: budget
+    attributes:
+      label: Budget range
+      options:
+        - "$99 audit"
+        - "$299 setup"
+        - "$999 mini-tool sprint"
+        - "Need a quote"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Add logs, errors, screenshots, or workflow details. Redact sensitive values.
+    validations:
+      required: false
